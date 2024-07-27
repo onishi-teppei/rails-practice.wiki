@@ -87,3 +87,34 @@ routingに沿った関数を定義してviewに渡している
 コントローラーの参考: 
 
 ### viewの作成
+以下の名前のファイルを作成
+`app/views/[モデル名]/[メソッド名].html.erb`
+
+#### データの受け渡し
+以下のような形でインスタンス変数を利用して次のメソッドにリクエストを投げる
+```
+  <%= form_for @order, url: confirm_orders_path do |f| %>
+  <% end %>
+```
+
+pathを確認するには以下のように調べて`[調べた名前]_path`で作成。
+
+
+```
+%docker compose exec app bin/rails routes | grep orders                                                     [3.3.0]
+WARN[0000] /Users/oonishiteppei/practice/rails-practice/docker-compose.yml: `version` is obsolete 
+                          confirm_orders POST   /orders/confirm(.:format)                                                                         orders#confirm
+                                  orders POST   /orders(.:format)                                                                                 orders#create
+                               new_order GET    /orders/new(.:format)                                                                             orders#new
+```
+
+### 日本語名の定義
+`config/locales/ja.yml`を作成して以下のように記載、これによってnameがお名前と表示される
+```
+ja:
+  activerecord:
+    attributes:
+      order:
+        name: お名前
+```
+参考：
