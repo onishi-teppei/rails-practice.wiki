@@ -74,4 +74,10 @@
 app/models配下に[テーブル名.rb]を作成して、アプリがDBとのやり取りをする
 
 ## コントローラー作成
+現在設定されているルーティングの見方
+```
+docker compose exec app bin/rails routes
+```
+
+ルーティングの参考： https://github.com/onishi-teppei/rails-practice/blob/main/config/routes.rb
 
