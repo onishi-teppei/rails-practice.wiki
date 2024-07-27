@@ -84,7 +84,7 @@ docker compose exec app bin/rails routes
 ### コントローラーの作成
 [モデル名]_controller.rbというファイルを app/controller　配下に配置。
 routingに沿った関数を定義してviewに渡している
-コントローラーの参考: 
+コントローラーの参考: https://github.com/onishi-teppei/rails-practice/blob/main/app/controllers/orders_controller.rb
 
 ### viewの作成
 以下の名前のファイルを作成
@@ -117,4 +117,11 @@ ja:
       order:
         name: お名前
 ```
-参考：
+参考： https://github.com/onishi-teppei/rails-practice/blob/main/config/locales/ja.yml
+
+
+日本語の辞書名の呼び出し
+以下のような形で呼び出せる
+```
+<%= t('activerecord.attributes.order.name') %>
+```
