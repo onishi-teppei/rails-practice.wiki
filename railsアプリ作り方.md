@@ -70,10 +70,10 @@
 == 20240721050133 CreateOrders: reverted (0.0064s) ============================
 ```
 
-### モデルの作成
+## モデルの作成
 app/models配下に[テーブル名.rb]を作成して、アプリがDBとのやり取りをする
 
-### ルーティングの見方
+## ルーティングの見方
 現在設定されているルーティングの見方
 ```
 docker compose exec app bin/rails routes
@@ -81,16 +81,16 @@ docker compose exec app bin/rails routes
 
 ルーティングの参考： https://github.com/onishi-teppei/rails-practice/blob/main/config/routes.rb
 
-### コントローラーの作成
+## コントローラーの作成
 [モデル名]_controller.rbというファイルを app/controller　配下に配置。
 routingに沿った関数を定義してviewに渡している
 コントローラーの参考: https://github.com/onishi-teppei/rails-practice/blob/main/app/controllers/orders_controller.rb
 
-### viewの作成
+## viewの作成
 以下の名前のファイルを作成
 `app/views/[モデル名]/[メソッド名].html.erb`
 
-#### データの受け渡し
+### データの受け渡し
 以下のような形でインスタンス変数を利用して次のメソッドにリクエストを投げる
 ```
   <%= form_for @order, url: confirm_orders_path do |f| %>
