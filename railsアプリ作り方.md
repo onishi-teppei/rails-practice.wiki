@@ -136,4 +136,8 @@ ja:
 ```
 https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L14
 
-ただし、セッションが残り続けてしまって良くないケースもあるのでセッションを利用した後は削除するのが良さそう
+ただし、セッションが残り続けてしまって良くないケースもあるのでセッションを利用した後は↓のように削除するのが良さそう
+```
+session[:order_id] = nil
+```
+https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L25
