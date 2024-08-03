@@ -125,3 +125,15 @@ ja:
 ```
 <%= t('activerecord.attributes.order.name') %>
 ```
+
+### sessionの使い方
+一時的に利用したいがurlに↓のように入れると他の人の情報が見れるときなどに使う、実態はデフォルトではcookieなどと同じような感じでユーザのローカル環境に保存される
+　`https://sample/orders/complete?id=123'
+
+↓のような形でsessionを利用して情報を引き出すことができる。
+```
+@order = Order.find_by(id: session[:order_id])
+```
+https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L14
+
+ただし、セッションが残り続けてしまって良くないケースもあるのでセッションを利用した後は削除するのが良さそう
