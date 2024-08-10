@@ -141,3 +141,5 @@ https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a
 session[:order_id] = nil
 ```
 https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L25
+
+## validationの使い方
