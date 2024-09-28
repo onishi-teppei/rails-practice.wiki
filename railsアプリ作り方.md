@@ -184,3 +184,23 @@ https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d6297
 validates :email, presence: true, length: { maximum: 100 }, email_format: true
 ```
 
+### コールバックで入力内容変換
+
+↓のようにすることでvalidationの後に入力したフォーマットの変換ができる
+```
+after_initialize :format_telephone
+```
+
+内容はその下にprivateメソッドを定義しておく
+```
+  private
+
+  def format_telephone
+    return if telephone.blank?
+
+    self.telephone = telephone.tr('０-９', '0-9').delete('^0-9')
+  end
+```
+https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/models/order.rb#L14
+
+
