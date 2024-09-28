@@ -143,6 +143,7 @@ session[:order_id] = nil
 https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L25
 
 ## validationの使い方
+### シンプルな使い方
 オブジェクトがDBに保存される前に、そのデータが正しいかどうかを検証する仕組みのこと
 
 ↓のような形でバリデーションをかけることができる
@@ -163,3 +164,22 @@ viewでエラーを表示させる。`app/views/shared/_error_messages.html.erb`
 <%= render partial: 'shared/error_messages', locals: { record: @order, symbol: :name } %>
 ```
 https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/views/orders/new.html.erb#L9
+
+### validationのテンプレート化
+
+`app/validators/`にvalodationをテンプレート化できる
+```
+class EmailFormatValidator < ActiveModel::EachValidator
+  def validate_each(record, attribute, value)
+    return if /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i.match?(value)
+
+    record.errors.add(attribute, 'の形式が正しくありません')
+  end
+end
+```
+https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/validators/email_format_validator.rb#L1
+
+以下のようにテンプレート化したvalidationのclass名をラクダから `_` 繋ぎに変えることで利用できる
+```
+validates :email, presence: true, length: { maximum: 100 }, email_format: true
+```
