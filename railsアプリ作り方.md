@@ -183,3 +183,4 @@ https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d6297
 ```
 validates :email, presence: true, length: { maximum: 100 }, email_format: true
 ```
+
