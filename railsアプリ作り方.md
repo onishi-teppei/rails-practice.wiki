@@ -6,7 +6,7 @@
 
 ### コンテナ起動
 ```
-> > docker compose start
+> docker compose start
 ```
 
 ### 停止
@@ -143,3 +143,23 @@ session[:order_id] = nil
 https://github.com/onishi-teppei/rails-practice/blob/682dc3181f23eaaa609423c4a2a37168a5ae5152/app/controllers/orders_controller.rb#L25
 
 ## validationの使い方
+オブジェクトがDBに保存される前に、そのデータが正しいかどうかを検証する仕組みのこと
+
+↓のような形でバリデーションをかけることができる
+```
+  validates :name, presence: true, length: { maximum: 40 }
+```
+https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/models/order.rb#L4
+
+バリデーションエラーの場合に以下のようにcontrollerで再度newを表示する
+```
+return render :new if @order.invalid?
+```
+https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/controllers/orders_controller.rb#L9
+
+
+viewでエラーを表示させる。`app/views/shared/_error_messages.html.erb`にエラーを記述する
+```
+<%= render partial: 'shared/error_messages', locals: { record: @order, symbol: :name } %>
+```
+https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/views/orders/new.html.erb#L9
