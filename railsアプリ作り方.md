@@ -230,6 +230,40 @@ docker compose exec app bin/rails g rspec:model Order
 ```
 https://github.com/onishi-teppei/rails-practice/pull/9/commits/772e9f29e4f4d5dd4506324afc167ba7f8bdb1ff#diff-303b64d0e6ceba9bd861c3c718b9ed897d5dec8c0bd167fba90959da9c5f622bR4-R16
 
+テストを↓のように定義する
+```
+    it '返り値が正しいこと' do
+      order = Order.new(params)
+      expect(order.valid?).to eq true
+    end
+```
+
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/cf11f9678df6aad51e6aea17db72abdfa68cbca6#diff-303b64d0e6ceba9bd861c3c718b9ed897d5dec8c0bd167fba90959da9c5f622bR18-R21
+
+
+短縮した形として↓のように書くこともできる
+```
+subject { Order.new(params).valid? }
+```
+
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/772e9f29e4f4d5dd4506324afc167ba7f8bdb1ff#diff-303b64d0e6ceba9bd861c3c718b9ed897d5dec8c0bd167fba90959da9c5f622bR18
+
+与えたテストデータを上書きしてテストしたい場合は↓のように実施
+```
+    context '名前が空白の場合' do
+      let(:name) { '' }
+
+      it { is_expected.to eq false }
+    end
+```
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/772e9f29e4f4d5dd4506324afc167ba7f8bdb1ff#diff-303b64d0e6ceba9bd861c3c718b9ed897d5dec8c0bd167fba90959da9c5f622bR22-R26
+
+テストの実行コマンドは↓
+```
+docker compose exec app bundle exec rspec
+```
+
+
 
 
 
