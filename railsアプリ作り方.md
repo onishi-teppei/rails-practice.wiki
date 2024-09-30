@@ -263,8 +263,78 @@ https://github.com/onishi-teppei/rails-practice/pull/9/commits/772e9f29e4f4d5dd4
 docker compose exec app bundle exec rspec
 ```
 
+### システムテスト(結合テスト)
+
+テストファイルの作成は↓のコマンド
+```
+docker compose exec app bin/rails g rspec:system Orders
+```
+
+テストデータを与える方法は↓でmodelと同じ
+```
+RSpec.describe "Orders", type: :system do
+  let(:name) { 'サンプルマン' }
+  let(:email) { 'test@example.com' }
+  let(:telephone) { '0312345678' }
+  let(:delivery_address) { '東京都新宿区亀有公園前' }
+```
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/5e7c5deceecf3762d8d0dc15df18902ef721ab2a#diff-10ebb6810cd55059f53e2a1ea3c66e1834868d81f6c9953cb890ecaa135084e7R3-R7
+
+テストを↓のように定義して、実際にページに遷移した際にどういう行動をしてどうなったかといったことを記載している。
+```
+  it '商品を注文できること' do
+    visit new_order_path
+
+    fill_in 'お名前', with: name
+    fill_in 'メールアドレス', with: email
+    fill_in '電話番号', with: telephone
+    fill_in 'お届け先住所', with: delivery_address
+
+    click_on '確認画面へ'
+
+    expect(current_path).to eq confirm_orders_path
+
+    click_on 'OK'
+
+    expect(current_path).to eq complete_orders_path
+    expect(page).to have_content "#{name}様"
+
+    # 完了ページを再訪すると、トップページへ戻る
+    visit complete_orders_path
+    expect(current_path).to eq new_order_path
+
+    order = Order.last
+    expect(order.name).to eq name
+    expect(order.email).to eq email
+    expect(order.telephone).to eq telephone
+    expect(order.delivery_address).to eq delivery_address
+  end
+```
+
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/5e7c5deceecf3762d8d0dc15df18902ef721ab2a#diff-10ebb6810cd55059f53e2a1ea3c66e1834868d81f6c9953cb890ecaa135084e7R9-R35
 
 
+テストデータを上書きしたい場合は↓のようにする
+```
+  context '入力情報に不備がある場合' do
+    it '確認画面へ遷移することができない' do
+      visit new_order_path
 
+      fill_in 'お名前', with: name
+      fill_in 'メールアドレス', with: email
+      fill_in '電話番号', with: '090123456789'
+      fill_in 'お届け先住所', with: delivery_address
 
+      click_on '確認画面へ'
 
+      expect(current_path).to eq confirm_orders_path
+      expect(page).to have_content '電話番号は11文字以内で入力してください'
+    end
+  end
+```
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/5e7c5deceecf3762d8d0dc15df18902ef721ab2a#diff-10ebb6810cd55059f53e2a1ea3c66e1834868d81f6c9953cb890ecaa135084e7R37-R51
+
+テストの実行は↓のコマンドでファイル指定して実施できる
+```
+docker compose exec app bundle exec rspec spec/system/orders_spec.rb
+```
