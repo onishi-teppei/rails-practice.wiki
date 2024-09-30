@@ -203,4 +203,34 @@ after_initialize :format_telephone
 ```
 https://github.com/onishi-teppei/rails-practice/blob/fc047973de367719696be3d62977f3ff21495582/app/models/order.rb#L14
 
+## テストコード書き方
+
+### modelのテストコード(単体テスト)
+
+テストファイルの作成は↓のコマンド
+```
+docker compose exec app bin/rails g rspec:model Order
+```
+
+与えたいテストデータを↓のように作成
+```
+  describe '#valid?' do
+    let(:name) { 'サンプルマン' }
+    let(:email) { 'test@example.com' }
+    let(:telephone) { '09012345678' }
+    let(:delivery_address) { '東京都渋谷区亀有公園前1-2-1' }
+    let(:params) do
+      {
+        name:,
+        email:,
+        telephone:,
+        delivery_address:
+      }
+    end
+```
+https://github.com/onishi-teppei/rails-practice/pull/9/commits/772e9f29e4f4d5dd4506324afc167ba7f8bdb1ff#diff-303b64d0e6ceba9bd861c3c718b9ed897d5dec8c0bd167fba90959da9c5f622bR4-R16
+
+
+
+
 
