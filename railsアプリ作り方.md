@@ -70,6 +70,38 @@
 == 20240721050133 CreateOrders: reverted (0.0064s) ============================
 ```
 
+### 既存のテーブルに外部キー項目のカラムを追加したい
+↓のようにコマンドを実行しmigrationファイルを作成
+```
+docker compose exec app bin/rails g migration AddReferencePaymentMethodIDToOrders
+```
+
+changeメソッドでカラムの追加を行う、また`add_reference`で追加したいクラスの外部キーの追加をする。
+```
+class AddReferencePaymentMethodIdToOrders < ActiveRecord::Migration[7.0]
+  def change
+    add_reference :orders, :payment_method, foreign_key: { on_update: :restrict, on_delete: :restrict }, comment: '支払い情報'
+  end
+end
+```
+https://github.com/onishi-teppei/rails-practice/pull/10/commits/e63e32be6bce91ec567ecd8c51f6065b03958378#diff-6f0d4fcd579d5f4dfbb00199a551c35b301e03dee2af55902857a64fe7885e71R1-R5
+
+migrationを実施してDBを作成
+```
+docker compose exec app bin/rails db:migrate 
+```
+
+子テーブルのmodelに親テーブルへの関連付けを↓のように記載する
+```
+class Order < ApplicationRecord
+  belongs_to :payment_method
+```
+
+※親テーブルから呼び出すことがある場合は、`has_many`で親テーブルの方のmodelにも記載が必要
+
+https://github.com/onishi-teppei/rails-practice/pull/10/commits/e63e32be6bce91ec567ecd8c51f6065b03958378#diff-26bbec4be8ce33f60fa824e2bd29e6902e57541818578634bea06bce180b620eR4
+
+
 ## モデルの作成
 app/models配下に[テーブル名.rb]を作成して、アプリがDBとのやり取りをする
 
